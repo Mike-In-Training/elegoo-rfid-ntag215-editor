@@ -1,5 +1,8 @@
 import { useState } from 'react';
 import { Github, Moon, Sun } from 'lucide-react';
+import { version } from '../../package.json';
+
+const displayVersion = version.replace(/\.0$/, '');
 
 export function Header() {
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark');
@@ -23,7 +26,7 @@ export function Header() {
           <div className="min-w-0 flex-1">
             <h1 className="text-lg sm:text-xl font-bold leading-tight">Elegoo RFID Tag Editor</h1>
             <p className="text-[11px] sm:text-xs text-blue-200">
-              NTAG215 NFC spool tags - v2.2
+              NTAG215 NFC spool tags - v{displayVersion}
             </p>
           </div>
           <button

@@ -9,8 +9,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.png', 'icon-192.png', 'icon-512.png'],
       manifest: {
-        name: 'Elegoo RFID Editor',
-        short_name: 'RFID Editor',
+        name: 'Spool Tag Editor',
+        short_name: 'Elegoo Tags',
         description: 'Edit Elegoo NTAG215 NFC spool tags',
         theme_color: '#FF6B35',
         background_color: '#ffffff',

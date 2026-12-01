@@ -1,6 +1,6 @@
 {
   "name": "elegoo-rfid-editor",
-  "version": "2.2.0",
+  "version": "3.0.0",
   "type": "module",
   "description": "Web-based editor for Elegoo NTAG215 NFC spool tags",
   "scripts": {
