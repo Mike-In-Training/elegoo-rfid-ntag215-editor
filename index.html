@@ -7,6 +7,16 @@
     <meta name="description" content="Edit Elegoo NTAG215 NFC spool tags in your browser" />
     <meta name="theme-color" content="#FF6B35" />
     <title>Elegoo RFID Tag Editor</title>
+    <script>
+      // Apply the saved theme before the first paint.
+      try {
+        if (localStorage.getItem('editor-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch {
+        // Light is the default when storage is unavailable.
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

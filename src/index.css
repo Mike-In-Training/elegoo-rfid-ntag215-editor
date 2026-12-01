@@ -46,3 +46,83 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: #555;
 }
+
+/* Dark mode follows the saved choice set before the app renders. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --dark-page: #101820;
+  --dark-card: #1b2836;
+  --dark-raised: #233345;
+  --dark-input: #14202d;
+  --dark-border: #405469;
+  --dark-text: #edf5fc;
+  --dark-muted: #b4c5d6;
+  --dark-header: #234764;
+  background-color: var(--dark-page);
+  color: var(--dark-text);
+}
+
+[data-theme="dark"] [data-editor-shell] {
+  background: var(--dark-page);
+}
+
+[data-theme="dark"] header { background-color: var(--dark-header); }
+
+[data-theme="dark"] .bg-white { background-color: var(--dark-card); }
+[data-theme="dark"] :is(.bg-gray-50, .bg-gray-100, .bg-gray-200, .bg-gray-300) {
+  background-color: var(--dark-raised);
+}
+[data-theme="dark"] .bg-gray-800 { background-color: #172330; }
+[data-theme="dark"] .bg-gray-900 { background-color: var(--dark-input); }
+[data-theme="dark"] :is(.hover\:bg-white, .hover\:bg-gray-50, .hover\:bg-gray-100, .hover\:bg-gray-200, .hover\:bg-gray-300):hover {
+  background-color: #304459;
+}
+
+[data-theme="dark"] :is(.text-gray-400, .text-gray-500, .text-gray-600) { color: var(--dark-muted); }
+[data-theme="dark"] :is(.text-gray-700, .text-gray-800, .hover\:text-gray-700:hover) { color: var(--dark-text); }
+[data-theme="dark"] .text-red-700 { color: #ffb4b2; }
+[data-theme="dark"] .text-green-700 { color: #a0e4bc; }
+[data-theme="dark"] .text-blue-700 { color: #afd9ff; }
+[data-theme="dark"] :is(.text-amber-500, .text-amber-800) { color: #ffcf85; }
+[data-theme="dark"] :is(.text-emerald-600, .text-emerald-700) { color: #9ae8c1; }
+
+[data-theme="dark"] :is(.border, .border-b, .border-t, .border-gray-200, .border-gray-300, .border-gray-400, .border-gray-700) {
+  border-color: var(--dark-border);
+}
+[data-theme="dark"] .divide-gray-200 > :not([hidden]) ~ :not([hidden]) { border-color: var(--dark-border); }
+
+[data-theme="dark"] :is(input:not([type="file"]), select, textarea) {
+  background-color: var(--dark-input);
+  color: var(--dark-text);
+}
+[data-theme="dark"] :is(input, textarea)::placeholder { color: var(--dark-muted); }
+[data-theme="dark"] :is(input, select, textarea):focus-visible { outline: 2px solid #ff935b; }
+[data-theme="dark"] input[aria-invalid="true"] { border-color: #ff8f8b; }
+[data-theme="dark"] :is(input, select, textarea):disabled { background-color: var(--dark-raised); }
+
+[data-theme="dark"] .bg-elegoo-orange { background-color: #ff935b; color: #17212c; }
+[data-theme="dark"] .bg-elegoo-orange.hover\:bg-orange-600:hover { background-color: #ffab7d; }
+[data-theme="dark"] .bg-amber-500 { background-color: #b45309; }
+[data-theme="dark"] .bg-green-600 { background-color: #08783b; }
+[data-theme="dark"] .bg-emerald-600 { background-color: #08785b; }
+
+[data-theme="dark"] :is(.bg-blue-50, .bg-blue-100) { background-color: #203c58; }
+[data-theme="dark"] .bg-green-50 { background-color: #204333; }
+[data-theme="dark"] :is(.bg-red-50, .hover\:bg-red-50:hover) { background-color: #4b2c35; }
+[data-theme="dark"] .bg-amber-50 { background-color: #42351d; }
+[data-theme="dark"] .bg-yellow-50 { background-color: #454221; }
+[data-theme="dark"] .bg-orange-50 { background-color: #493121; }
+[data-theme="dark"] :is(.bg-purple-50, .bg-purple-100) { background-color: #382e51; }
+[data-theme="dark"] .bg-stone-100 { background-color: #343a40; }
+[data-theme="dark"] .bg-cyan-200 { background-color: #205259; }
+[data-theme="dark"] .bg-indigo-100 { background-color: #32385e; }
+[data-theme="dark"] .bg-lime-50 { background-color: #354421; }
+[data-theme="dark"] .bg-sky-50 { background-color: #234a60; }
+[data-theme="dark"] .bg-rose-50 { background-color: #472d44; }
+[data-theme="dark"] .bg-rose-100 { background-color: #582f46; }
+[data-theme="dark"] .bg-fuchsia-50 { background-color: #422c50; }
+[data-theme="dark"] .bg-fuchsia-100 { background-color: #54355c; }
+
+[data-theme="dark"] ::-webkit-scrollbar-track { background: var(--dark-input); }
+[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #60778d; }
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover { background: #7990a6; }

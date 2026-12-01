@@ -1,6 +1,21 @@
-import { Github } from 'lucide-react';
+import { useState } from 'react';
+import { Github, Moon, Sun } from 'lucide-react';
 
 export function Header() {
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark');
+  const themeAction = dark ? 'Switch to light theme' : 'Switch to dark theme';
+
+  const toggleTheme = () => {
+    const next = dark ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    setDark(!dark);
+    try {
+      localStorage.setItem('editor-theme', next);
+    } catch {
+      // The current page can still switch themes when storage is unavailable.
+    }
+  };
+
   return (
     <header className="bg-elegoo-blue text-white shadow-lg">
       <div className="container mx-auto px-4 py-2">
@@ -11,6 +26,15 @@ export function Header() {
               NTAG215 NFC spool tags - v2.2
             </p>
           </div>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={themeAction}
+            title={themeAction}
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-white/25 bg-white/10 text-white hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            {dark ? <Sun className="h-5 w-5" aria-hidden="true" /> : <Moon className="h-5 w-5" aria-hidden="true" />}
+          </button>
           <a
             href="https://github.com/Mike-In-Training/elegoo-rfid-ntag215-editor"
             target="_blank"
